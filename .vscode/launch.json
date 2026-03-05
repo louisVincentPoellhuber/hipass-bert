@@ -1,0 +1,36 @@
+{
+    "version": "0.2.0",
+    "configurations": [        
+        {
+            "name": "In-Depth Debugging",
+            "type": "debugpy",
+            "request": "launch",
+            "justMyCode": false,
+            "program": "${file}", 
+            "redirectOutput": false
+        }, 
+        {
+            "name": "In-Depth Debugging with Arguments",
+            "type": "debugpy",
+            "request": "launch",
+            "justMyCode": false,
+            "program": "${file}", 
+            "args": "${command:pickArgs}"
+        }, 
+        {
+            "name": "Debug OG Longtriever",
+            "type": "debugpy",
+            "request": "launch",
+            "justMyCode": false,
+            "program": "${file}", 
+            "args": "${command:pickArgs}",
+            "console": "integratedTerminal",
+            "env": {
+              "RANK": "0",
+              "WORLD_SIZE": "1",
+              "MASTER_ADDR": "localhost",
+              "MASTER_PORT": "29500"
+            },
+        }
+    ]
+}
